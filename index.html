@@ -1,0 +1,1268 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cálculos Poleas - Taller</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --card:#1f2937;
+      --card2:#0b1220;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --accent2:#16a34a;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 18px 45px rgba(0,0,0,0.35);
+    }
+
+    body.theme-azul{
+      --bg:#0b1020;
+      --panel:#121a2b;
+      --card:#1a2740;
+      --card2:#0e1626;
+      --text:#eaf2ff;
+      --muted:#9bb0d1;
+      --accent:#3b82f6;
+      --accent2:#2563eb;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body.theme-gris{
+      --bg:#18181b;
+      --panel:#27272a;
+      --card:#3f3f46;
+      --card2:#222225;
+      --text:#f4f4f5;
+      --muted:#c4c4c8;
+      --accent:#10b981;
+      --accent2:#059669;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body.theme-ocre{
+      --bg:#1c1408;
+      --panel:#2a1f10;
+      --card:#3b2b16;
+      --card2:#23180c;
+      --text:#fff7ed;
+      --muted:#e7c9a5;
+      --accent:#f59e0b;
+      --accent2:#d97706;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,var(--bg),#020617);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    .app{
+      max-width:560px;
+      margin:0 auto;
+      padding:14px 14px 90px;
+    }
+
+    .header{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      margin-bottom:14px;
+    }
+
+    .title{
+      margin:0;
+      font-size:1.35rem;
+      text-align:center;
+    }
+
+    .subtitle{
+      margin:8px 0 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.95rem;
+      line-height:1.35;
+    }
+
+    .tabs{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      margin-top:14px;
+    }
+
+    .tab-btn{
+      border:none;
+      border-radius:16px;
+      padding:12px 8px;
+      background:var(--card);
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      font-size:0.9rem;
+      border:1px solid var(--border);
+    }
+
+    .tab-btn.active{
+      background:linear-gradient(180deg,var(--accent),var(--accent2));
+      color:#fff;
+    }
+
+    .panel{
+      display:none;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:14px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel.active{display:block}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      margin-bottom:12px;
+    }
+
+    .card h2{
+      margin:0 0 12px;
+      font-size:1.08rem;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .field{margin-bottom:12px}
+    label{
+      display:block;
+      margin-bottom:7px;
+      font-weight:700;
+      font-size:0.95rem;
+    }
+
+    input, select, textarea{
+      width:100%;
+      border:none;
+      outline:none;
+      background:var(--card2);
+      color:var(--text);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      font-size:0.98rem;
+    }
+
+    textarea{
+      min-height:80px;
+      resize:vertical;
+    }
+
+    .btn-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:6px;
+    }
+
+    button{
+      border:none;
+      border-radius:14px;
+      padding:13px 12px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:0.98rem;
+    }
+
+    .btn-main{
+      background:linear-gradient(180deg,var(--accent),var(--accent2));
+      color:#fff;
+    }
+
+    .btn-soft{
+      background:#334155;
+      color:#fff;
+    }
+
+    .btn-danger{
+      background:var(--danger);
+      color:#fff;
+    }
+
+    .result{
+      background:var(--card2);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      margin-top:10px;
+    }
+
+    .result-title{
+      font-weight:700;
+      margin-bottom:8px;
+      color:var(--muted);
+    }
+
+    .result-big{
+      font-size:1.3rem;
+      font-weight:800;
+      color:#86efac;
+      line-height:1.3;
+      word-break:break-word;
+    }
+
+    .result-lines{
+      font-size:0.95rem;
+      line-height:1.5;
+      margin-top:8px;
+      white-space:pre-line;
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:0.88rem;
+      line-height:1.45;
+      margin-top:8px;
+    }
+
+    .warn{
+      color:#fde68a;
+    }
+
+    .error{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      background:rgba(239,68,68,0.12);
+      color:#fecaca;
+      border:1px solid rgba(239,68,68,0.28);
+      display:none;
+    }
+
+    .registro-item{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      margin-bottom:10px;
+    }
+
+    .registro-top{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:flex-start;
+      margin-bottom:8px;
+    }
+
+    .registro-title{
+      font-weight:800;
+      font-size:1rem;
+    }
+
+    .registro-date{
+      color:var(--muted);
+      font-size:0.82rem;
+      text-align:right;
+    }
+
+    .registro-body{
+      white-space:pre-line;
+      line-height:1.45;
+      font-size:0.94rem;
+    }
+
+    .registro-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .footer-space{height:10px}
+
+    .mini{
+      font-size:0.84rem;
+      color:var(--muted);
+    }
+
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.07);
+      color:var(--text);
+      font-size:0.82rem;
+      margin:4px 6px 0 0;
+    }
+
+    @media (max-width:420px){
+      .row,.btn-row,.tabs,.registro-actions{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1 class="title">Cálculos Poleas - Taller</h1>
+      <div class="subtitle">
+        Herramienta offline para calcular correa, polea A, polea B, RPM y registrar resultados.
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="datos">📥 Datos</button>
+        <button class="tab-btn" data-tab="calculos">🧮 Cálculos</button>
+        <button class="tab-btn" data-tab="registro">🗂 Registro</button>
+        <button class="tab-btn" data-tab="ajustes">⚙ Ajustes</button>
+      </div>
+    </div>
+
+    <section class="panel active" id="tab-datos">
+      <div class="card">
+        <h2>Datos de trabajo</h2>
+
+        <div class="field">
+          <label for="modoCalculo">Qué quieres calcular</label>
+          <select id="modoCalculo">
+            <option value="correa">Longitud de correa</option>
+            <option value="poleaA">Diámetro polea A</option>
+            <option value="poleaB">Diámetro polea B</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="diametroA">Diámetro polea A (mm)</label>
+            <input id="diametroA" type="number" min="0" step="0.01" placeholder="Ej: 120">
+          </div>
+          <div class="field">
+            <label for="diametroB">Diámetro polea B (mm)</label>
+            <input id="diametroB" type="number" min="0" step="0.01" placeholder="Ej: 240">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="distanciaEjes">Distancia entre ejes (mm)</label>
+            <input id="distanciaEjes" type="number" min="0" step="0.01" placeholder="Ej: 500">
+          </div>
+          <div class="field">
+            <label for="longitudCorrea">Longitud correa (mm)</label>
+            <input id="longitudCorrea" type="number" min="0" step="0.01" placeholder="Si ya la conoces">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="anchoExteriorCorrea">Ancho exterior de la correa (mm)</label>
+            <input id="anchoExteriorCorrea" type="number" min="0" step="0.01" placeholder="Ej: 13">
+          </div>
+          <div class="field">
+            <label for="anchoInteriorCorrea">Ancho interior de la correa (mm)</label>
+            <input id="anchoInteriorCorrea" type="number" min="0" step="0.01" placeholder="Ej: 8">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="rpmA">RPM polea A</label>
+            <input id="rpmA" type="number" min="0" step="0.01" placeholder="Ej: 1450">
+          </div>
+          <div class="field">
+            <label for="rpmB">RPM polea B</label>
+            <input id="rpmB" type="number" min="0" step="0.01" placeholder="Ej: 725">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="perfilCorrea">Perfil de correa</label>
+            <select id="perfilCorrea">
+              <option value="Z">Z</option>
+              <option value="A" selected>A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="SPZ">SPZ</option>
+              <option value="SPA">SPA</option>
+              <option value="SPB">SPB</option>
+              <option value="SPC">SPC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nombreTrabajo">Nombre / máquina</label>
+            <input id="nombreTrabajo" type="text" placeholder="Ej: Ventilador nave 2">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notasTrabajo">Notas</label>
+          <textarea id="notasTrabajo" placeholder="Observaciones de montaje, referencia vieja, tensión, estado, etc."></textarea>
+        </div>
+
+        <div class="hint">
+          Uso real de taller:
+          <span class="pill">Calcular correa con A + B + ejes</span>
+          <span class="pill">Calcular polea A con B + ejes + correa</span>
+          <span class="pill">Calcular polea B con A + ejes + correa</span>
+          <span class="pill">Calcular RPM conducida</span>
+          <span class="pill">Detectar perfil por ancho exterior/interior</span>
+        </div>
+
+        <div id="errorDatos" class="error"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-calculos">
+      <div class="card">
+        <h2>Operaciones</h2>
+        <div class="btn-row">
+          <button class="btn-main" id="btnCalcularPrincipal">Calcular según modo</button>
+          <button class="btn-soft" id="btnCalcularRPM">Calcular RPM</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-soft" id="btnSugerirReferencia">Sugerir referencia</button>
+          <button class="btn-soft" id="btnDetectarPerfil">Detectar tipo de correa</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-soft" id="btnLimpiar">Limpiar</button>
+          <button class="btn-main" id="btnGuardarRegistro">Guardar en registro</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-soft" id="btnCopiarResultado">Copiar resultado</button>
+          <div></div>
+        </div>
+
+        <div id="errorCalculos" class="error"></div>
+
+        <div class="result">
+          <div class="result-title">Resultado principal</div>
+          <div class="result-big" id="resultadoPrincipal">—</div>
+          <div class="result-lines" id="resultadoDetalle"></div>
+        </div>
+
+        <div class="hint">
+          Fórmula correa abierta aproximada:
+          <br>
+          <strong>L = 2C + 1,57(D + d) + (D − d)² / (4C)</strong>
+          <br><br>
+          Relación de transmisión ideal sin deslizamiento:
+          <br>
+          <strong>n1 · D1 = n2 · D2</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-registro">
+      <div class="card">
+        <h2>Registro de cálculos</h2>
+
+        <div class="field">
+          <label for="buscarRegistro">Buscar</label>
+          <input id="buscarRegistro" type="text" placeholder="Buscar por máquina, perfil, resultado, notas...">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-soft" id="btnExportar">Exportar JSON</button>
+          <button class="btn-soft" id="btnImportar">Importar JSON</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-soft" id="btnCopiarJson">Copiar JSON</button>
+          <button class="btn-danger" id="btnBorrarRegistro">Borrar todo</button>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="jsonArea">Área copiar / pegar JSON</label>
+          <textarea id="jsonArea" placeholder="Aquí puedes pegar JSON para importar o ver el exportado."></textarea>
+        </div>
+      </div>
+
+      <div id="listaRegistro"></div>
+    </section>
+
+    <section class="panel" id="tab-ajustes">
+      <div class="card">
+        <h2>Ajustes</h2>
+
+        <div class="field">
+          <label for="temaApp">Tema visual</label>
+          <select id="temaApp">
+            <option value="default">Verde oscuro</option>
+            <option value="azul">Azul</option>
+            <option value="gris">Gris industrial</option>
+            <option value="ocre">Ocre taller</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="unidadDiametro">Unidad mostrada</label>
+          <select id="unidadDiametro">
+            <option value="mm" selected>Milímetros (mm)</option>
+            <option value="cm">Centímetros (cm)</option>
+            <option value="m">Metros (m)</option>
+            <option value="in">Pulgadas (in)</option>
+          </select>
+        </div>
+
+        <div class="hint">
+          Esta versión está pensada para cálculo práctico de taller y selección preliminar.
+          La compra final debe confirmarse con catálogo del fabricante, porque las referencias comerciales pueden variar según marca.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-space"></div>
+  </div>
+
+  <script>
+    const STORAGE_FORM = "poleas_taller_form_v1";
+    const STORAGE_REG = "poleas_taller_registro_v1";
+    const STORAGE_SET = "poleas_taller_ajustes_v1";
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      modoCalculo: $("modoCalculo"),
+      diametroA: $("diametroA"),
+      diametroB: $("diametroB"),
+      distanciaEjes: $("distanciaEjes"),
+      longitudCorrea: $("longitudCorrea"),
+      anchoExteriorCorrea: $("anchoExteriorCorrea"),
+      anchoInteriorCorrea: $("anchoInteriorCorrea"),
+      rpmA: $("rpmA"),
+      rpmB: $("rpmB"),
+      perfilCorrea: $("perfilCorrea"),
+      nombreTrabajo: $("nombreTrabajo"),
+      notasTrabajo: $("notasTrabajo"),
+      resultadoPrincipal: $("resultadoPrincipal"),
+      resultadoDetalle: $("resultadoDetalle"),
+      errorDatos: $("errorDatos"),
+      errorCalculos: $("errorCalculos"),
+      buscarRegistro: $("buscarRegistro"),
+      listaRegistro: $("listaRegistro"),
+      jsonArea: $("jsonArea"),
+      temaApp: $("temaApp"),
+      unidadDiametro: $("unidadDiametro")
+    };
+
+    let ultimoResultado = null;
+
+    const perfiles = {
+      Z:   { paso: 10, prefijo: "Z"   },
+      A:   { paso: 10, prefijo: "A"   },
+      B:   { paso: 10, prefijo: "B"   },
+      C:   { paso: 10, prefijo: "C"   },
+      SPZ: { paso: 10, prefijo: "SPZ" },
+      SPA: { paso: 10, prefijo: "SPA" },
+      SPB: { paso: 10, prefijo: "SPB" },
+      SPC: { paso: 10, prefijo: "SPC" }
+    };
+
+    const unitFactorsToMm = {
+      mm: 1,
+      cm: 10,
+      m: 1000,
+      in: 25.4
+    };
+
+    function showTab(tabName){
+      document.querySelectorAll(".tab-btn").forEach(btn=>{
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(panel=>{
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>showTab(btn.dataset.tab));
+    });
+
+    function showError(el, msg){
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function clearError(el){
+      el.textContent = "";
+      el.style.display = "none";
+    }
+
+    function num(value){
+      const n = parseFloat(value);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function getCurrentUnit(){
+      return els.unidadDiametro.value || "mm";
+    }
+
+    function getUnitFactor(){
+      return unitFactorsToMm[getCurrentUnit()] || 1;
+    }
+
+    function toMm(value){
+      return value * getUnitFactor();
+    }
+
+    function fromMm(valueMm){
+      return valueMm / getUnitFactor();
+    }
+
+    function fmt(n, dec=2){
+      return Number.isFinite(n) ? n.toFixed(dec) : "—";
+    }
+
+    function fmtWithUnit(n, dec=2){
+      return Number.isFinite(n) ? n.toFixed(dec) + " " + getCurrentUnit() : "—";
+    }
+
+    function updateInputLabels(){
+      const unit = getCurrentUnit();
+      document.querySelector('label[for="diametroA"]').textContent = `Diámetro polea A (${unit})`;
+      document.querySelector('label[for="diametroB"]').textContent = `Diámetro polea B (${unit})`;
+      document.querySelector('label[for="distanciaEjes"]').textContent = `Distancia entre ejes (${unit})`;
+      document.querySelector('label[for="longitudCorrea"]').textContent = `Longitud correa (${unit})`;
+      document.querySelector('label[for="anchoExteriorCorrea"]').textContent = `Ancho exterior de la correa (${unit})`;
+      document.querySelector('label[for="anchoInteriorCorrea"]').textContent = `Ancho interior de la correa (${unit})`;
+    }
+
+    function getFormData(){
+      return {
+        modoCalculo: els.modoCalculo.value,
+        diametroA: els.diametroA.value,
+        diametroB: els.diametroB.value,
+        distanciaEjes: els.distanciaEjes.value,
+        longitudCorrea: els.longitudCorrea.value,
+        anchoExteriorCorrea: els.anchoExteriorCorrea.value,
+        anchoInteriorCorrea: els.anchoInteriorCorrea.value,
+        rpmA: els.rpmA.value,
+        rpmB: els.rpmB.value,
+        perfilCorrea: els.perfilCorrea.value,
+        nombreTrabajo: els.nombreTrabajo.value,
+        notasTrabajo: els.notasTrabajo.value
+      };
+    }
+
+    function setFormData(data){
+      if(!data) return;
+      els.modoCalculo.value = data.modoCalculo || "correa";
+      els.diametroA.value = data.diametroA || "";
+      els.diametroB.value = data.diametroB || "";
+      els.distanciaEjes.value = data.distanciaEjes || "";
+      els.longitudCorrea.value = data.longitudCorrea || "";
+      els.anchoExteriorCorrea.value = data.anchoExteriorCorrea || "";
+      els.anchoInteriorCorrea.value = data.anchoInteriorCorrea || "";
+      els.rpmA.value = data.rpmA || "";
+      els.rpmB.value = data.rpmB || "";
+      els.perfilCorrea.value = data.perfilCorrea || "A";
+      els.nombreTrabajo.value = data.nombreTrabajo || "";
+      els.notasTrabajo.value = data.notasTrabajo || "";
+    }
+
+    function saveForm(){
+      localStorage.setItem(STORAGE_FORM, JSON.stringify(getFormData()));
+    }
+
+    function loadForm(){
+      try{
+        const data = JSON.parse(localStorage.getItem(STORAGE_FORM) || "null");
+        setFormData(data);
+      }catch(e){}
+    }
+
+    function saveSettings(){
+      const settings = {
+        tema: els.temaApp.value,
+        unidad: els.unidadDiametro.value
+      };
+      localStorage.setItem(STORAGE_SET, JSON.stringify(settings));
+    }
+
+    function loadSettings(){
+      try{
+        const s = JSON.parse(localStorage.getItem(STORAGE_SET) || "null");
+        if(s && s.tema){
+          els.temaApp.value = s.tema;
+          applyTheme(s.tema);
+        }
+        if(s && s.unidad){
+          els.unidadDiametro.value = s.unidad;
+        }
+      }catch(e){}
+      updateInputLabels();
+    }
+
+    function applyTheme(theme){
+      document.body.classList.remove("theme-azul","theme-gris","theme-ocre");
+      if(theme !== "default"){
+        document.body.classList.add("theme-" + theme);
+      }
+    }
+
+    function beltLengthOpen(D1, D2, C){
+      const D = Math.max(D1, D2);
+      const d = Math.min(D1, D2);
+      return 2*C + 1.57*(D+d) + Math.pow(D-d,2)/(4*C);
+    }
+
+    function solvePulleyA(D2, C, L){
+      const maxIter = 80;
+      let low = 10;
+      let high = 3000;
+
+      for(let i=0;i<maxIter;i++){
+        const mid = (low + high) / 2;
+        const Lmid = beltLengthOpen(mid, D2, C);
+        if(Lmid > L) high = mid;
+        else low = mid;
+      }
+      return (low + high) / 2;
+    }
+
+    function solvePulleyB(D1, C, L){
+      const maxIter = 80;
+      let low = 10;
+      let high = 3000;
+
+      for(let i=0;i<maxIter;i++){
+        const mid = (low + high) / 2;
+        const Lmid = beltLengthOpen(D1, mid, C);
+        if(Lmid > L) high = mid;
+        else low = mid;
+      }
+      return (low + high) / 2;
+    }
+
+    function nearestCommercialLength(Lmm, perfil){
+      const p = perfiles[perfil] || perfiles.A;
+      const paso = p.paso;
+      const rounded = Math.round(Lmm / paso) * paso;
+      return {
+        mm: rounded,
+        ref: p.prefijo + " " + rounded
+      };
+    }
+
+    function calculateRPMDriven(rpmA, diamA, diamB){
+      return (rpmA * diamA) / diamB;
+    }
+
+    function detectarPerfilPorMedidas(exteriorMm, interiorMm){
+      const perfilesBase = [
+        { perfil: "Z",   ext: 10, int: 6 },
+        { perfil: "A",   ext: 13, int: 8 },
+        { perfil: "B",   ext: 17, int: 11 },
+        { perfil: "C",   ext: 22, int: 14 },
+        { perfil: "SPZ", ext: 10, int: 8 },
+        { perfil: "SPA", ext: 13, int: 10 },
+        { perfil: "SPB", ext: 17, int: 14 },
+        { perfil: "SPC", ext: 22, int: 18 }
+      ];
+
+      let mejor = null;
+
+      perfilesBase.forEach(item=>{
+        const dif = Math.abs(exteriorMm - item.ext) + Math.abs(interiorMm - item.int);
+        if(!mejor || dif < mejor.dif){
+          mejor = { ...item, dif };
+        }
+      });
+
+      return mejor;
+    }
+
+    function calculateFromMode(){
+      clearError(els.errorDatos);
+      clearError(els.errorCalculos);
+
+      const modo = els.modoCalculo.value;
+      const D1raw = num(els.diametroA.value);
+      const D2raw = num(els.diametroB.value);
+      const Craw = num(els.distanciaEjes.value);
+      const Lraw = num(els.longitudCorrea.value);
+      const perfil = els.perfilCorrea.value;
+      const nombre = els.nombreTrabajo.value.trim() || "Sin nombre";
+
+      const D1 = D1raw > 0 ? toMm(D1raw) : null;
+      const D2 = D2raw > 0 ? toMm(D2raw) : null;
+      const C = Craw > 0 ? toMm(Craw) : null;
+      const L = Lraw > 0 ? toMm(Lraw) : null;
+
+      let titulo = "";
+      let detalle = "";
+
+      if(modo === "correa"){
+        if(!(D1>0) || !(D2>0) || !(C>0)){
+          showError(els.errorCalculos, "Para calcular la correa debes introducir: diámetro polea A, diámetro polea B y distancia entre ejes.");
+          return;
+        }
+
+        const longitudMm = beltLengthOpen(D1, D2, C);
+        const longitudVisible = fromMm(longitudMm);
+        const comercial = nearestCommercialLength(longitudMm, perfil);
+        const comercialVisible = fromMm(comercial.mm);
+
+        titulo = comercial.ref;
+        detalle =
+`Trabajo: ${nombre}
+Modo: Cálculo de correa
+Polea A: ${fmtWithUnit(D1raw)}
+Polea B: ${fmtWithUnit(D2raw)}
+Distancia entre ejes: ${fmtWithUnit(Craw)}
+
+Longitud calculada: ${fmtWithUnit(longitudVisible)}
+Longitud comercial aproximada: ${fmtWithUnit(comercialVisible)}
+Referencia sugerida: ${comercial.ref}`;
+
+        ultimoResultado = {
+          tipo: "correa",
+          principal: comercial.ref,
+          detalle,
+          datos: getFormData(),
+          numerico: longitudVisible
+        };
+
+        els.resultadoPrincipal.textContent = comercial.ref;
+        els.resultadoDetalle.textContent = detalle;
+        showTab("calculos");
+        return;
+      }
+
+      if(modo === "poleaA"){
+        if(!(D2>0) || !(C>0) || !(L>0)){
+          showError(els.errorCalculos, "Para calcular la polea A debes introducir: diámetro polea B, distancia entre ejes y longitud de correa.");
+          return;
+        }
+
+        const calcD1mm = solvePulleyA(D2, C, L);
+        const calcD1Visible = fromMm(calcD1mm);
+        titulo = fmtWithUnit(calcD1Visible);
+        detalle =
+`Trabajo: ${nombre}
+Modo: Cálculo de polea A
+Polea B conocida: ${fmtWithUnit(D2raw)}
+Distancia entre ejes: ${fmtWithUnit(Craw)}
+Longitud correa conocida: ${fmtWithUnit(Lraw)}
+
+Polea A calculada: ${fmtWithUnit(calcD1Visible)}`;
+
+        ultimoResultado = {
+          tipo: "poleaA",
+          principal: titulo,
+          detalle,
+          datos: getFormData(),
+          numerico: calcD1Visible
+        };
+
+        els.resultadoPrincipal.textContent = titulo;
+        els.resultadoDetalle.textContent = detalle;
+        showTab("calculos");
+        return;
+      }
+
+      if(modo === "poleaB"){
+        if(!(D1>0) || !(C>0) || !(L>0)){
+          showError(els.errorCalculos, "Para calcular la polea B debes introducir: diámetro polea A, distancia entre ejes y longitud de correa.");
+          return;
+        }
+
+        const calcD2mm = solvePulleyB(D1, C, L);
+        const calcD2Visible = fromMm(calcD2mm);
+        titulo = fmtWithUnit(calcD2Visible);
+        detalle =
+`Trabajo: ${nombre}
+Modo: Cálculo de polea B
+Polea A conocida: ${fmtWithUnit(D1raw)}
+Distancia entre ejes: ${fmtWithUnit(Craw)}
+Longitud correa conocida: ${fmtWithUnit(Lraw)}
+
+Polea B calculada: ${fmtWithUnit(calcD2Visible)}`;
+
+        ultimoResultado = {
+          tipo: "poleaB",
+          principal: titulo,
+          detalle,
+          datos: getFormData(),
+          numerico: calcD2Visible
+        };
+
+        els.resultadoPrincipal.textContent = titulo;
+        els.resultadoDetalle.textContent = detalle;
+        showTab("calculos");
+      }
+    }
+
+    function calculateRPM(){
+      clearError(els.errorCalculos);
+
+      const rpmA = num(els.rpmA.value);
+      const D1raw = num(els.diametroA.value);
+      const D2raw = num(els.diametroB.value);
+
+      const D1 = D1raw > 0 ? toMm(D1raw) : null;
+      const D2 = D2raw > 0 ? toMm(D2raw) : null;
+
+      if(!(rpmA>0) || !(D1>0) || !(D2>0)){
+        showError(els.errorCalculos, "Para calcular RPM necesitas: RPM polea A, diámetro polea A y diámetro polea B.");
+        return;
+      }
+
+      const rpmDriven = calculateRPMDriven(rpmA, D1, D2);
+
+      const detalle =
+`Modo: Cálculo de RPM
+RPM polea A: ${fmt(rpmA)}
+Polea A: ${fmtWithUnit(D1raw)}
+Polea B: ${fmtWithUnit(D2raw)}
+
+RPM polea B calculada: ${fmt(rpmDriven)} RPM`;
+
+      ultimoResultado = {
+        tipo: "rpm",
+        principal: fmt(rpmDriven) + " RPM",
+        detalle,
+        datos: getFormData(),
+        numerico: rpmDriven
+      };
+
+      els.resultadoPrincipal.textContent = fmt(rpmDriven) + " RPM";
+      els.resultadoDetalle.textContent = detalle;
+      els.rpmB.value = fmt(rpmDriven);
+      showTab("calculos");
+    }
+
+    function suggestReferenceOnly(){
+      clearError(els.errorCalculos);
+      const perfil = els.perfilCorrea.value;
+      const Lraw = num(els.longitudCorrea.value);
+      const Lmm = Lraw > 0 ? toMm(Lraw) : null;
+
+      if(!(Lmm>0)){
+        showError(els.errorCalculos, "Para sugerir referencia debes introducir la longitud de correa.");
+        return;
+      }
+
+      const comercial = nearestCommercialLength(Lmm, perfil);
+      const comercialVisible = fromMm(comercial.mm);
+
+      const detalle =
+`Perfil: ${perfil}
+Longitud introducida: ${fmtWithUnit(Lraw)}
+Longitud comercial aproximada: ${fmtWithUnit(comercialVisible)}
+
+Referencia sugerida: ${comercial.ref}`;
+
+      ultimoResultado = {
+        tipo: "referencia",
+        principal: comercial.ref,
+        detalle,
+        datos: getFormData(),
+        numerico: comercialVisible
+      };
+
+      els.resultadoPrincipal.textContent = comercial.ref;
+      els.resultadoDetalle.textContent = detalle;
+      showTab("calculos");
+    }
+
+    function detectarTipoCorrea(){
+      clearError(els.errorCalculos);
+
+      const extRaw = num(els.anchoExteriorCorrea.value);
+      const intRaw = num(els.anchoInteriorCorrea.value);
+
+      const extMm = extRaw > 0 ? toMm(extRaw) : null;
+      const intMm = intRaw > 0 ? toMm(intRaw) : null;
+
+      if(!(extMm>0) || !(intMm>0)){
+        showError(els.errorCalculos, "Para detectar el tipo de correa debes introducir el ancho exterior y el ancho interior.");
+        return;
+      }
+
+      const mejor = detectarPerfilPorMedidas(extMm, intMm);
+      els.perfilCorrea.value = mejor.perfil;
+      saveForm();
+
+      const extVisible = fromMm(mejor.ext);
+      const intVisible = fromMm(mejor.int);
+
+      const detalle =
+`Detección de tipo de correa
+Ancho exterior introducido: ${fmtWithUnit(extRaw)}
+Ancho interior introducido: ${fmtWithUnit(intRaw)}
+
+Perfil detectado: ${mejor.perfil}
+Medida teórica exterior aproximada para ese perfil: ${fmtWithUnit(extVisible)}
+Medida teórica interior aproximada para ese perfil: ${fmtWithUnit(intVisible)}`;
+
+      ultimoResultado = {
+        tipo: "perfil",
+        principal: mejor.perfil,
+        detalle,
+        datos: getFormData(),
+        numerico: mejor.dif
+      };
+
+      els.resultadoPrincipal.textContent = mejor.perfil;
+      els.resultadoDetalle.textContent = detalle;
+      showTab("calculos");
+    }
+
+    function clearForm(){
+      setFormData({
+        modoCalculo:"correa",
+        diametroA:"",
+        diametroB:"",
+        distanciaEjes:"",
+        longitudCorrea:"",
+        anchoExteriorCorrea:"",
+        anchoInteriorCorrea:"",
+        rpmA:"",
+        rpmB:"",
+        perfilCorrea:"A",
+        nombreTrabajo:"",
+        notasTrabajo:""
+      });
+      els.resultadoPrincipal.textContent = "—";
+      els.resultadoDetalle.textContent = "";
+      ultimoResultado = null;
+      clearError(els.errorDatos);
+      clearError(els.errorCalculos);
+      saveForm();
+    }
+
+    function getRegistro(){
+      try{
+        return JSON.parse(localStorage.getItem(STORAGE_REG) || "[]");
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveRegistro(items){
+      localStorage.setItem(STORAGE_REG, JSON.stringify(items));
+    }
+
+    function addRegistro(){
+      if(!ultimoResultado){
+        showError(els.errorCalculos, "No hay ningún resultado calculado para guardar.");
+        return;
+      }
+
+      const reg = getRegistro();
+      reg.unshift({
+        id: Date.now(),
+        fecha: new Date().toLocaleString("es-ES"),
+        principal: ultimoResultado.principal,
+        detalle: ultimoResultado.detalle,
+        tipo: ultimoResultado.tipo,
+        nombreTrabajo: els.nombreTrabajo.value.trim() || "Sin nombre",
+        perfil: els.perfilCorrea.value,
+        unidad: getCurrentUnit(),
+        datos: getFormData()
+      });
+
+      saveRegistro(reg);
+      renderRegistro();
+      showTab("registro");
+    }
+
+    function deleteRegistroItem(id){
+      const reg = getRegistro().filter(x => x.id !== id);
+      saveRegistro(reg);
+      renderRegistro();
+    }
+
+    function renderRegistro(){
+      const q = (els.buscarRegistro.value || "").trim().toLowerCase();
+      const reg = getRegistro();
+      els.listaRegistro.innerHTML = "";
+
+      const filtrados = reg.filter(item=>{
+        const pack = [
+          item.principal,
+          item.detalle,
+          item.tipo,
+          item.nombreTrabajo,
+          item.perfil,
+          item.unidad || ""
+        ].join(" ").toLowerCase();
+        return pack.includes(q);
+      });
+
+      if(!filtrados.length){
+        els.listaRegistro.innerHTML = `
+          <div class="card">
+            <div class="mini">No hay registros guardados.</div>
+          </div>
+        `;
+        return;
+      }
+
+      filtrados.forEach(item=>{
+        const div = document.createElement("div");
+        div.className = "registro-item";
+        div.innerHTML = `
+          <div class="registro-top">
+            <div class="registro-title">${escapeHtml(item.principal)}</div>
+            <div class="registro-date">${escapeHtml(item.fecha)}</div>
+          </div>
+          <div class="registro-body">${escapeHtml(item.detalle)}</div>
+          <div class="registro-actions">
+            <button class="btn-soft" data-cargar="${item.id}">Cargar</button>
+            <button class="btn-danger" data-borrar="${item.id}">Borrar</button>
+          </div>
+        `;
+        els.listaRegistro.appendChild(div);
+      });
+
+      els.listaRegistro.querySelectorAll("[data-borrar]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = Number(btn.getAttribute("data-borrar"));
+          deleteRegistroItem(id);
+        });
+      });
+
+      els.listaRegistro.querySelectorAll("[data-cargar]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = Number(btn.getAttribute("data-cargar"));
+          const item = getRegistro().find(x => x.id === id);
+          if(item){
+            setFormData(item.datos || {});
+            if(item.unidad && unitFactorsToMm[item.unidad]){
+              els.unidadDiametro.value = item.unidad;
+              updateInputLabels();
+              saveSettings();
+            }
+            els.resultadoPrincipal.textContent = item.principal || "—";
+            els.resultadoDetalle.textContent = item.detalle || "";
+            ultimoResultado = {
+              tipo: item.tipo,
+              principal: item.principal,
+              detalle: item.detalle,
+              datos: item.datos || {}
+            };
+            saveForm();
+            showTab("datos");
+          }
+        });
+      });
+    }
+
+    function exportRegistro(){
+      const reg = getRegistro();
+      const json = JSON.stringify(reg, null, 2);
+      els.jsonArea.value = json;
+    }
+
+    function importRegistro(){
+      const txt = els.jsonArea.value.trim();
+      if(!txt){
+        alert("No hay JSON para importar.");
+        return;
+      }
+
+      try{
+        const arr = JSON.parse(txt);
+        if(!Array.isArray(arr)) throw new Error("Formato no válido");
+        saveRegistro(arr);
+        renderRegistro();
+        alert("Registro importado correctamente.");
+      }catch(e){
+        alert("JSON no válido.");
+      }
+    }
+
+    function copyJson(){
+      els.jsonArea.select();
+      document.execCommand("copy");
+    }
+
+    function copyResultado(){
+      const txt = (els.resultadoPrincipal.textContent || "") + "\n\n" + (els.resultadoDetalle.textContent || "");
+      if(!txt.trim() || txt.trim() === "—"){
+        alert("No hay resultado para copiar.");
+        return;
+      }
+
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(txt).then(()=>alert("Resultado copiado."));
+      }else{
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Resultado copiado.");
+      }
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    $("btnCalcularPrincipal").addEventListener("click", calculateFromMode);
+    $("btnCalcularRPM").addEventListener("click", calculateRPM);
+    $("btnSugerirReferencia").addEventListener("click", suggestReferenceOnly);
+    $("btnDetectarPerfil").addEventListener("click", detectarTipoCorrea);
+    $("btnLimpiar").addEventListener("click", clearForm);
+    $("btnGuardarRegistro").addEventListener("click", addRegistro);
+    $("btnCopiarResultado").addEventListener("click", copyResultado);
+    $("btnExportar").addEventListener("click", exportRegistro);
+    $("btnImportar").addEventListener("click", importRegistro);
+    $("btnCopiarJson").addEventListener("click", copyJson);
+
+    $("btnBorrarRegistro").addEventListener("click", ()=>{
+      if(confirm("¿Seguro que quieres borrar todo el registro?")){
+        saveRegistro([]);
+        renderRegistro();
+      }
+    });
+
+    els.buscarRegistro.addEventListener("input", renderRegistro);
+    els.temaApp.addEventListener("change", ()=>{
+      applyTheme(els.temaApp.value);
+      saveSettings();
+    });
+
+    els.unidadDiametro.addEventListener("change", ()=>{
+      updateInputLabels();
+      saveSettings();
+    });
+
+    [
+      els.modoCalculo, els.diametroA, els.diametroB, els.distanciaEjes,
+      els.longitudCorrea, els.anchoExteriorCorrea, els.anchoInteriorCorrea,
+      els.rpmA, els.rpmB, els.perfilCorrea,
+      els.nombreTrabajo, els.notasTrabajo
+    ].forEach(el=>{
+      el.addEventListener("input", saveForm);
+      el.addEventListener("change", saveForm);
+    });
+
+    loadForm();
+    loadSettings();
+    renderRegistro();
+  </script>
+</body>
+</html>
